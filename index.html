@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student literary analysis of George Orwell and his novel 1984.">
+  <title>1984 | Literary Analysis</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif !important;
+      font-weight: normal !important;
+      font-style: normal !important;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: #000000; text-decoration: underline; }
+    a:hover { text-decoration: underline; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: #000000;
+    }
+    .skip-link:focus { left: 8px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+    }
+
+    .nav-wrap {
+      width: min(100%, 920px);
+      min-height: 60px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: #000000;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    nav button {
+      padding: 7px 8px;
+      border: 0;
+      background: #ffffff;
+      color: #000000;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    nav button:hover,
+    nav button[aria-current="page"] {
+      text-decoration: underline;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 3px;
+    }
+
+    main {
+      width: min(100%, 920px);
+      min-height: 72vh;
+      margin: 0 auto;
+      padding: 32px 22px 70px;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .page[hidden] { display: none; }
+    .page { animation: appear .15s ease-out; }
+    @keyframes appear {
+      from { opacity: .6; }
+      to { opacity: 1; }
+    }
+
+    .hero { padding: 22px 0 28px; }
+    .eyebrow { margin: 0 0 8px; font-size: .9rem; }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      color: #000000;
+      font-family: Arial, sans-serif !important;
+      font-weight: normal !important;
+      font-style: normal !important;
+      line-height: 1.25;
+    }
+
+    h1 { margin-bottom: 14px; font-size: 3.5rem; }
+    h2 { margin-bottom: 10px; font-size: 2rem; }
+    h3 { margin: 26px 0 8px; font-size: 1.25rem; }
+
+    p {
+      max-width: 76ch;
+      margin: 0 0 15px;
+      color: #000000;
+    }
+
+    .subtitle { max-width: 680px; font-size: 1.15rem; }
+    .metadata, .section-heading p, .quote-note, .note, figcaption {
+      color: #000000;
+      font-size: .9rem;
+    }
+
+    .section-heading {
+      margin: 0 0 22px;
+      padding: 0 0 14px;
+    }
+    .section-heading p { margin-bottom: 0; }
+
+    .text-section {
+      padding: 18px 0 4px;
+    }
+    .text-section:first-of-type { border-top: 0; }
+    .text-section h3 { margin-top: 0; }
+
+    .wide-image { margin: 22px 0 28px; }
+    .wide-image img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 22px 0 28px;
+    }
+    .image-row figure { min-width: 0; margin: 0; }
+    .image-row img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+    figcaption { margin-top: 6px; line-height: 1.45; }
+
+    blockquote {
+      max-width: 76ch;
+      margin: 16px 0 10px;
+      padding: 0;
+      border: 0;
+      color: #000000;
+      font-family: Arial, sans-serif !important;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .rating { margin: 0 0 12px; color: #000000; font-size: 1.4rem; }
+    .rating span { color: #000000; font-size: 1rem; }
+
+    footer {
+      padding: 20px 22px 26px;
+      color: #000000;
+      font-size: .9rem;
+      text-align: center;
+      background: #ffffff;
+    }
+    footer p { margin: 0 auto 7px; color: #000000; }
+
+    @media (max-width: 760px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; gap: 5px; padding: 12px 18px; }
+      nav { justify-content: flex-start; }
+      nav button { padding: 7px 8px; }
+      main { padding: 24px 18px 55px; }
+      .image-row { grid-template-columns: 1fr; }
+      h1 { font-size: 3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .page { animation: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="1984 home" onclick="showPage('home'); return false;">1984</a>
+      <nav aria-label="Main navigation">
+        <button type="button" data-page="home" aria-current="page" aria-controls="home">Home</button>
+        <button type="button" data-page="plot" aria-controls="plot">Plot</button>
+        <button type="button" data-page="review" aria-controls="review">Review</button>
+        <button type="button" data-page="commentary" aria-controls="commentary">Commentary</button>
+        <button type="button" data-page="themes" aria-controls="themes">Themes</button>
+        <button type="button" data-page="author" aria-controls="author">Author</button>
+        <button type="button" data-page="characters" aria-controls="characters">Characters</button>
+        <button type="button" data-page="evidence" aria-controls="evidence">Quotes & Reflection</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="page" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">A literary analysis · George Orwell</p>
+        <h1 id="home-title">1984</h1>
+        <p class="subtitle">What happens when a government controls what people do and even what they are allowed to think?</p>
+        <p class="metadata">Published in 1949 · Dystopian fiction · Political novel</p>
+      </div>
+
+      <figure class="wide-image">
+        <img src="https://images.stockcake.com/public/0/0/f/00fa289b-b06a-4c95-b26b-2f8db0f9b7a3_medium/foggy-urban-dawn-stockcake.jpg" alt="A solitary figure walking through a foggy, narrow city street between tall buildings." loading="eager">
+        <figcaption>Image: <a href="https://stockcake.com/i/foggy-urban-dawn_4128295_1858762" target="_blank" rel="noopener noreferrer">Foggy Urban Dawn</a>, StockCake.</figcaption>
+      </figure>
+
+      <div class="text-section">
+        <h3>A society built on control</h3>
+        <p>In 1984, George Orwell imagines a country where the Party has control over almost everything. People are watched, news is rewritten, and speaking against the government can get them in trouble. Winston Smith works at the Ministry of Truth, where he changes old records whenever the Party changes its story. He knows the records are false, but his job is to make them look like they were always true.</p>
+        <p>The Party does not only want people to follow rules. It wants them to believe whatever it says, even when that means doubting their own memories. Winston tries to hold on to what he remembers, but he has almost nothing to prove that the Party is lying. His situation shows how important honest information is, especially when people are trying to question those in power.</p>
+      </div>
+    </section>
+
+    <section id="plot" class="page" aria-labelledby="plot-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">01 / Story</p>
+        <h2 id="plot-title">Plot Summary</h2>
+        <p>How Winston begins to question the Party and what happens when he does.</p>
+      </div>
+
+      <p>Winston lives in Airstrip One, part of a country called Oceania. The Party watches people through telescreens and spreads messages that support its rule. At the Ministry of Truth, Winston changes old newspapers and records to match the version the Party wants people to accept. Since the records are constantly changed, people have little proof that the government has lied before.</p>
+      <p>Outside work, Winston starts writing in a diary even though he knows it could get him arrested. He also begins seeing Julia, who breaks rules because she wants to enjoy her life. Winston is interested in something bigger: he wants to know how the Party became so powerful and whether anyone is working against it. He starts trusting OBrien because he thinks OBrien secretly disagrees with the Party, but he has misunderstood him.</p>
+      <p>Winston and Julia are eventually arrested. OBrien reveals that he was never against the Party and that he has been watching Winston for a long time. At the Ministry of Love, Winston is forced to face his fears and give up the beliefs he tried to protect. The Party wants more than public obedience. It wants him to accept its version of reality.</p>
+      <p>By the end, Winston no longer resists and has been separated from Julia. The Party has changed more than his behavior; it has changed what he believes. There is no escape or rebellion to save him, which makes the ending hard to forget. Orwell shows what can happen when a government controls the news, private relationships, and the way people understand the world.</p>
+
+      <figure class="wide-image">
+        <img src="https://images.stockcake.com/public/3/8/1/38172ffd-0a6e-4fe5-ba01-17a71e6e056e_large/silent-concrete-entrance-stockcake.jpg" alt="A dark concrete building entrance with a security camera and a single overhead light." loading="lazy">
+        <figcaption>Image: <a href="https://stockcake.com/i/silent-concrete-entrance_5303125_2164733" target="_blank" rel="noopener noreferrer">Silent Concrete Entrance</a>, StockCake.</figcaption>
+      </figure>
+    </section>
+
+    <section id="review" class="page" aria-labelledby="review-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">02 / Evaluation</p>
+        <h2 id="review-title">Book Review</h2>
+        <p>My thoughts on the story, including what I liked and what I found slow.</p>
+      </div>
+
+      <p class="rating">9<span>/10</span></p>
+      <p>Recommendation: I would recommend 1984 to readers who enjoy dystopian stories and do not mind a book that raises serious questions about power and freedom.</p>
+
+      <div class="text-section">
+        <h3>Review</h3>
+        <p>The part that bothered me most was how normal surveillance seems in Oceania. People are scared to act naturally because they never know when someone might be watching. The job Winston has at the Ministry of Truth makes things worse because he has to change records even when he knows they are false. It is disturbing that changing a few documents can make a lie look like the truth.</p>
+        <p>Winston also felt more believable to me because he is not a perfect hero. He gets scared, makes mistakes, and trusts OBrien when he should know better. Julia is different. She breaks rules because she wants to enjoy her life, while Winston is more focused on understanding the Party and challenging it. They are both resisting, but they do not have the same goal.</p>
+        <p>My main complaint is the pacing. Some chapters spend a long time explaining how the Party works, and those parts felt slower than the rest of the story. The background is useful, but I sometimes wanted the plot to move along. I would still give the book a 9/10 because the ideas and ending made it worth reading.</p>
+      </div>
+    </section>
+
+    <section id="commentary" class="page" aria-labelledby="commentary-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">03 / Craft</p>
+        <h2 id="commentary-title">Literary Commentary</h2>
+        <p>How Orwell uses literary elements to make the world of Oceania feel believable.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Irony</h3>
+        <p>The ministries have names that sound helpful, but their jobs are the opposite. The Ministry of Truth changes records, the Ministry of Love is used to punish people, and the Ministry of Peace deals with war. The Party even uses a slogan that makes war sound like peace (p. 7). The gap between the names and their real purpose shows how the government uses words to hide what it is doing.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Symbolism</h3>
+        <p>Big Brother represents the power of the Party. His face appears on posters and screens, so people are constantly reminded that someone may be watching. One of the first posters carries the warning that no citizen is really private (p. 5). The glass paperweight Winston owns is different because it represents the small, quiet world he wants to keep for himself. When it breaks during his arrest, it suggests that even this private part of his life cannot survive Party control.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Setting and atmosphere</h3>
+        <p>The city around Winston is dirty, run-down, and full of Party messages. Victory Mansions is in bad shape, supplies are poor, and telescreens are part of everyday life. This setting makes control by the Party seem normal because it is everywhere. It also helps explain why Winston remembers the past so differently from the world he lives in now.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Point of view and tone</h3>
+        <p>Most of the story stays close to Winston, so readers learn about Oceania as he does. Since he is unsure about his own memories, readers are unsure too. This makes the control of information by the Party feel more convincing. The serious tone continues through the ending and makes his defeat feel especially harsh.</p>
+      </div>
+
+      <figure class="wide-image">
+        <img src="https://images.stockcake.com/public/9/0/9/909ee501-e838-407f-a534-d4065bff7e06_medium/urban-security-eye-stockcake.jpg" alt="A surveillance camera mounted on the corner of a stark concrete building." loading="lazy">
+        <figcaption>Image: <a href="https://stockcake.com/i/urban-security-eye_3435364_1525265" target="_blank" rel="noopener noreferrer">Urban Security Eye</a>, StockCake.</figcaption>
+      </figure>
+    </section>
+
+    <section id="themes" class="page" aria-labelledby="themes-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">04 / Meaning</p>
+        <h2 id="themes-title">Major Themes</h2>
+        <p>The main ideas that shape the story and affect the characters.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Surveillance and fear</h3>
+        <p>The Party uses telescreens, informants, and the Thought Police to make people feel watched even when they are alone. The warning on the posters makes it clear that no one is supposed to feel private (p. 5). Winston still writes in his diary because he wants at least one place where he can be honest. That small choice is risky, but it shows how much he wants to keep his own thoughts. Orwell suggests that surveillance can change how people act even before anyone is arrested.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Truth and the control of history</h3>
+        <p>The work Winston does shows that the Party does not just hide the past; it edits records so people cannot check what really happened. The Party slogan about controlling the past and future sums up why history matters (p. 33). If every record supports the government version of events, it becomes much harder for citizens to prove that the story has changed. Winston remembers the old version, but his memory alone is not enough to convince anyone.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Language and thought</h3>
+        <p>Newspeak is meant to shrink language. The Party removes words so people have fewer ways to describe ideas it does not like. Its main slogans combine ideas that should not fit together (p. 7). The goal is not only to control what people say. It is also to make disagreement harder to express and, eventually, harder to think about. Orwell shows that language gives people a way to question what they are told.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Individuality and conformity</h3>
+        <p>Winston tries to stay independent by writing in his diary, remembering the past, and having a relationship outside Party rules. None of these things seems very powerful, but each one goes against what the Party expects. The government wants loyalty to come before personal beliefs. The ending shows how hard it is for one person to hold on to their identity when the whole system is against them.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Love and loyalty</h3>
+        <p>Winston and Julia care about each other, and their relationship gives them a break from the rules around them. Their time together feels private, which is exactly what the Party does not want. The government expects people to put loyalty to Big Brother above their friends or partners. When Winston and Julia eventually betray each other, it shows that the Party can reach even the relationships people thought were safe.</p>
+      </div>
+    </section>
+
+    <section id="author" class="page" aria-labelledby="author-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">05 / Context</p>
+        <h2 id="author-title">Author Perspective and Purpose</h2>
+        <p>Why Orwell wrote the novel and what he wanted readers to understand about unchecked power.</p>
+      </div>
+
+      <p>George Orwell published 1984 in 1949, just after World War II. Dictatorships, propaganda, and censorship were major concerns at the time. Orwell opposed totalitarian governments, where one group tries to control public life and private beliefs. Oceania is fictional, but the Party shows what can happen when a government has almost no limits. Orwell wanted readers to think about the danger of giving one group too much power.</p>
+      <p>The job Winston has at the Ministry of Truth is one of the clearest examples of this warning. Whenever the Party changes its story, he has to change old documents to match it. This lets the government pretend it has never been wrong. The Party slogan about controlling the past and future sums up the idea (p. 33). People cannot challenge the government easily when they have no trustworthy records to use as evidence.</p>
+      <p>Newspeak is another part of the warning. The Party removes words that could help people question its rule. This goes beyond controlling what citizens say; the goal is to make certain ideas harder to think about in the first place. Orwell connects freedom of speech to freedom of thought because people need language to explain what is happening and disagree when they think something is wrong.</p>
+      <p>Orwell warns readers about what can happen when political power has no limits. The Party controls history, language, and private life, and citizens are not allowed to question it. The novel is not only about imagining the future. It also reminds readers to pay attention to propaganda, check information, and think before accepting everything a leader says.</p>
+    </section>
+
+    <section id="characters" class="page" aria-labelledby="characters-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">06 / People</p>
+        <h2 id="characters-title">Character Analysis</h2>
+        <p>What the main characters want and how they respond to the Party.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Winston Smith</h3>
+        <p>Winston works at the Ministry of Truth and changes records to match whatever the Party wants people to believe. He wants to know what really happened, but the government keeps changing the evidence. His diary is one way he tries to hold on to his own thoughts. He is not fearless and makes mistakes, especially when he trusts OBrien. His surrender at the end shows how far the Party can push someone who tries to resist it.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Julia</h3>
+        <p>Julia breaks the rules, but she does not think about the Party as much as Winston does. She mainly wants to enjoy her life and make her own choices. Winston is more interested in why the government has so much power and whether it can be stopped. Their differences show two kinds of resistance: Winston questions the system, while Julia tries to live around its rules.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>OBrien</h3>
+        <p>OBrien is an Inner Party member who seems to understand Winston. Winston thinks he might secretly oppose the Party, so he trusts him. That is a serious mistake. OBrien has always supported the government and uses what Winston hopes for against him. His character shows that the Party can use the trust of its opponents to break down their resistance.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Big Brother</h3>
+        <p>Big Brother is the public face of the Party. His image appears on posters and telescreens, reminding people that the government expects their loyalty. The novel never clearly explains whether he is a real person. Either way, he represents the power of the Party and its demand for complete obedience.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>How the characters work together</h3>
+        <p>The main characters show different sides of the conflict. Winston wants the truth, Julia wants more freedom in her daily life, OBrien supports the Party, and Big Brother represents its public image. Their roles show that the power of the Party reaches beyond laws and government buildings. It affects relationships, memories, and how people see themselves.</p>
+      </div>
+    </section>
+
+    <section id="evidence" class="page" aria-labelledby="evidence-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">07 / Evidence</p>
+        <h2 id="evidence-title">Quotes and Personal Reflection</h2>
+        <p>These passages connect to the ideas discussed on the other pages.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Surveillance</h3>
+        <blockquote>“BIG BROTHER IS WATCHING YOU.”</blockquote>
+        <p class="quote-note">Page 5</p>
+        <p>This warning makes surveillance feel personal. It reminds citizens that they could be watched even when they seem to be alone. Since nobody knows when someone might be watching, people start controlling their own behavior. The Party does not need an officer standing beside everyone to make them afraid.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Propaganda and contradiction</h3>
+        <blockquote>“WAR IS PEACE”</blockquote>
+        <p class="quote-note">Page 7</p>
+        <p>The words contradict each other, which is why they are useful to the Party. Repeating the slogan encourages people to accept the government version of reality instead of questioning it. It shows how easily language can be twisted to support those in power.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Freedom and conformity</h3>
+        <blockquote>“FREEDOM IS SLAVERY”</blockquote>
+        <p class="quote-note">Page 7</p>
+        <p>This slogan makes independence sound like a bad thing. If people are taught that freedom only causes problems, following orders can start to seem safer. The Party uses propaganda to make its control seem reasonable, even though it takes away the choices people make.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Information and power</h3>
+        <blockquote>“IGNORANCE IS STRENGTH”</blockquote>
+        <p class="quote-note">Page 7</p>
+        <p>The Party benefits when citizens do not know enough to question it. This slogan sums up why the government wants to control information. It connects to the work Winston does at the Ministry of Truth, where he changes old records so people cannot check what the Party says.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Control of history</h3>
+        <blockquote>“Who controls the past controls the future”</blockquote>
+        <p class="quote-note">Page 227</p>
+        <p>This line explains why the Party spends so much time changing records. When people cannot trust the past, they have less proof to challenge the government. Winston sees this at work every day because his job helps the Party control what people believe.</p>
+      </div>
+
+      <div class="text-section">
+        <h3>Personal reflection</h3>
+        <p>The idea I kept thinking about was how the Party tries to control what people think. Winston changes records for the government while trying to remember what really happened. I found that more disturbing than the telescreens or the strict rules. When people cannot trust their memories or find honest information, it gets much harder to recognize a lie.</p>
+        <p>The ending changed how I viewed the way Winston rebels. At first, his diary and his relationship with Julia make it seem like he can keep part of his life away from the Party. By the end, even that is gone. I thought the ending worked because the Party does not just want people to obey in public. It wants them to believe in it completely.</p>
+        <p>I think 1984 is still worth reading because it brings up questions about privacy, false information, and government power. Modern society is not the same as Oceania, but the book is a reminder to check where information comes from instead of believing everything right away. Orwell is not saying that every government is like the Party. He is warning readers to keep questioning the information they receive.</p>
+      </div>
+
+      <p class="note">Page numbers are based on the numbered pages in the linked text edition.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>1984 · A Literary Analysis · Based on the novel by George Orwell</p>
+    <p>Stock images: <a href="https://stockcake.com/i/foggy-urban-dawn_4128295_1858762" target="_blank" rel="noopener noreferrer">Foggy Urban Dawn</a>, <a href="https://stockcake.com/i/silent-concrete-entrance_5303125_2164733" target="_blank" rel="noopener noreferrer">Silent Concrete Entrance</a>, and <a href="https://stockcake.com/i/urban-security-eye_3435364_1525265" target="_blank" rel="noopener noreferrer">Urban Security Eye</a> from StockCake.</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      const buttons = document.querySelectorAll('nav button[data-page]');
+      const requestedPage = document.getElementById(pageId);
+
+      if (!requestedPage) return;
+
+      pages.forEach((page) => {
+        page.hidden = page.id !== pageId;
+      });
+
+      buttons.forEach((button) => {
+        if (button.dataset.page === pageId) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestedPage.setAttribute('tabindex', '-1');
+      requestedPage.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('nav button[data-page]').forEach((button) => {
+      button.addEventListener('click', () => showPage(button.dataset.page));
+    });
+  </script>
+</body>
+</html>
